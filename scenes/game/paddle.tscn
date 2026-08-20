@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://8yvasqxpiico"]
+
+[ext_resource type="Script" uid="uid://c6w1lnj2q3b04" path="res://scripts/game/paddle.gd" id="1_f4k1b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t67q1"]
+size = Vector2(20, 100)
+
+[node name="Paddle" type="AnimatableBody2D" unique_id=938699258]
+sync_to_physics = false
+script = ExtResource("1_f4k1b")
+
+[node name="Body" type="ColorRect" parent="." unique_id=2129207526]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -50.0
+offset_right = 10.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=911101515]
+shape = SubResource("RectangleShape2D_t67q1")

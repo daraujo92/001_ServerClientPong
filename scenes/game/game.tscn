@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bif3qwhpsd13j"]
+
+[ext_resource type="Script" uid="uid://bbn4uyt03rxft" path="res://scripts/game/game.gd" id="1_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://8yvasqxpiico" path="res://scenes/game/paddle.tscn" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://pnnv7t5y37li" path="res://scenes/game/ball.tscn" id="2_7h61r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0sr1o"]
+size = Vector2(60, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h61r"]
+size = Vector2(960, 20)
+
+[node name="Game" type="Node2D" unique_id=129369281]
+script = ExtResource("1_0sr1o")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1707398970]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0, 0, 0, 1)
+
+[node name="GoalLeft" type="Area2D" parent="." unique_id=1666376491]
+position = Vector2(-50, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalLeft" unique_id=1491801200]
+shape = SubResource("RectangleShape2D_0sr1o")
+
+[node name="GoalRight" type="Area2D" parent="." unique_id=1532162487]
+position = Vector2(1010, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalRight" unique_id=1038248724]
+shape = SubResource("RectangleShape2D_0sr1o")
+
+[node name="PaddleLeft" parent="." unique_id=270893828 instance=ExtResource("1_sul5r")]
+position = Vector2(20, 270)
+paddle_number = 1
+
+[node name="PaddleRight" parent="." unique_id=1641486027 instance=ExtResource("1_sul5r")]
+position = Vector2(940, 270)
+paddle_number = 2
+
+[node name="Ball" parent="." unique_id=1369406279 instance=ExtResource("2_7h61r")]
+position = Vector2(920, 379)
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1486530597]
+position = Vector2(480, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=2143566005]
+shape = SubResource("RectangleShape2D_7h61r")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1869161106]
+position = Vector2(480, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=2026985625]
+shape = SubResource("RectangleShape2D_7h61r")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=624620292]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=194138614]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control" unique_id=59802618]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.0
+offset_right = 32.0
+offset_bottom = 45.0
+grow_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Control/CenterContainer" unique_id=987705057]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0 - 0"
+
+[node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=1381941093]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 3.0
+offset_right = 76.0
+offset_bottom = 34.0
+text = "Score 1"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Control" unique_id=243706266]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 35.0
+offset_right = 76.0
+offset_bottom = 66.0
+text = "Score 2
+"
+
+[node name="ReadyButton" type="Button" parent="CanvasLayer/Control" unique_id=579641891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -15.5
+offset_right = 28.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "READY"
+
+[connection signal="body_entered" from="GoalLeft" to="." method="_on_goal_left_body_entered"]
+[connection signal="body_entered" from="GoalRight" to="." method="_on_goal_right_body_entered"]
+[connection signal="pressed" from="CanvasLayer/Control/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/ReadyButton" to="." method="_on_ready_button_pressed"]

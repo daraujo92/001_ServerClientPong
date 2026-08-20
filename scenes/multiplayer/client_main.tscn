@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c3q80r3aa8mvf"]
+
+[ext_resource type="Script" uid="uid://bvybd0pxi2v4j" path="res://scripts/multiplayer/client_network_manager.gd" id="1_e7vi4"]
+[ext_resource type="Script" uid="uid://ddcr3m74ma0bc" path="res://scripts/game/client_main.gd" id="1_ttkvc"]
+[ext_resource type="PackedScene" uid="uid://bif3qwhpsd13j" path="res://scenes/game/game.tscn" id="3_ttkvc"]
+
+[node name="Main" type="Node" unique_id=1232930676]
+script = ExtResource("1_ttkvc")
+
+[node name="NetworkManager" type="Node" parent="." unique_id=1245934770]
+script = ExtResource("1_e7vi4")
+
+[node name="Game" parent="." unique_id=129369281 instance=ExtResource("3_ttkvc")]
